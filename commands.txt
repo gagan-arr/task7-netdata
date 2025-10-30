@@ -1,0 +1,23 @@
+# Task 7 – Netdata Monitoring on Windows (PowerShell Version)
+
+# Check Docker installation
+docker --version
+
+# Remove any old container
+docker rm -f netdata
+
+# Run Netdata container (simplified for Windows)
+docker run -d --name=netdata --restart unless-stopped -p 19999:19999 netdata/netdata
+
+# Check running containers
+docker ps
+
+# Open dashboard at: http://localhost:19999
+# (Take screenshots showing CPU, Memory, Disk, etc.)
+
+# Export running metrics to a JSON file
+Invoke-WebRequest http://localhost:19999/api/v1/allmetrics -OutFile netdata_metrics.json
+
+# Stop and start container (optional)
+docker stop netdata
+docker start netdata
